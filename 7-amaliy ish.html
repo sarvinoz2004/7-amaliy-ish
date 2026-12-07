@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shaxsiy portfolio - IT, dasturlash va kompyuter grafikasi">
+<title>My Portfolio | Creative Developer</title>
+
+<!-- Variable Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   1. OKLCH RANG PALETRASI
+================================= */
+
+:root {
+    --primary: oklch(58% 0.22 280);
+    --primary-light: oklch(75% 0.16 280);
+    --secondary: oklch(72% 0.18 195);
+    --accent: oklch(78% 0.19 340);
+
+    --bg: oklch(14% 0.025 275);
+    --surface: oklch(19% 0.035 275);
+    --surface-light: oklch(23% 0.04 275);
+
+    --text: oklch(96% 0.01 270);
+    --muted: oklch(72% 0.025 270);
+    --border: oklch(35% 0.04 275);
+
+    --gradient: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary),
+        var(--accent)
+    );
+
+    --font-main: "Inter", sans-serif;
+
+    --radius: 20px;
+    --shadow: 0 15px 45px oklch(5% 0.02 275 / 35%);
+}
+
+/* LIGHT MODE */
+
+body.light {
+    --bg: oklch(97% 0.012 270);
+    --surface: oklch(100% 0 0);
+    --surface-light: oklch(94% 0.025 270);
+
+    --text: oklch(20% 0.035 275);
+    --muted: oklch(45% 0.03 275);
+    --border: oklch(88% 0.025 275);
+
+    --shadow: 0 15px 40px oklch(30% 0.03 275 / 10%);
+}
+
+/* =================================
+   2. UMUMIY STILLAR
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    font-weight: 400;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background .3s, color .3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 45px;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* =================================
+   3. NAVBAR
+================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: color-mix(in oklch, var(--bg) 85%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.icon-btn, .menu-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* =================================
+   4. HERO
+================================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 110px;
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            oklch(58% 0.22 280 / 17%),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            oklch(72% 0.18 195 / 12%),
+            transparent 30%
+        );
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    color: var(--secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #42df9b;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #42df9b;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.13;
+    font-weight: 850;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    max-width: 570px;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 750;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+    border: none;
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+/* Profile card */
+
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--primary);
+    filter: blur(100px);
+    opacity: .4;
+    top: -80px;
+    left: 30%;
+}
+
+.avatar {
+    position: relative;
+    width: 175px;
+    height: 175px;
+    margin: 15px auto 25px;
+    border-radius: 50%;
+    background: var(--gradient);
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+    border: 6px solid var(--surface-light);
+}
+
+.profile-card h3 {
+    font-size: 23px;
+    position: relative;
+}
+
+.profile-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.profile-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.tag {
+    background: var(--surface-light);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+/* =================================
+   5. ABOUT
+================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.about-box {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.about-box h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat {
+    padding: 20px;
+    background: var(--surface-light);
+    border-radius: 15px;
+}
+
+.stat h3 {
+    font-size: 28px;
+    color: var(--secondary);
+}
+
+.stat p {
+    font-size: 13px;
+}
+
+/* =================================
+   6. SKILLS
+================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: .3s;
+}
+
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* =================================
+   7. PROJECTS
+================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-image {
+    height: 210px;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+    background: linear-gradient(
+        135deg,
+        oklch(40% 0.18 280),
+        oklch(55% 0.17 200)
+    );
+}
+
+.project-card:nth-child(2) .project-image {
+    background: linear-gradient(
+        135deg,
+        oklch(48% 0.18 340),
+        oklch(65% 0.16 60)
+    );
+}
+
+.project-card:nth-child(3) .project-image {
+    background: linear-gradient(
+        135deg,
+        oklch(45% 0.15 195),
+        oklch(65% 0.16 150)
+    );
+}
+
+.project-card:nth-child(4) .project-image {
+    background: linear-gradient(
+        135deg,
+        oklch(45% 0.18 290),
+        oklch(60% 0.15 330)
+    );
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   8. VARIABLE FONT DEMO
+================================= */
+
+.typography-box {
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.typography-box h3 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.variable-demo {
+    font-size: clamp(28px, 5vw, 50px);
+    font-weight: var(--font-weight, 400);
+    letter-spacing: -2px;
+    transition: font-weight .2s;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* =================================
+   9. CONTACT
+================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 30px;
+}
+
+.contact-info, .contact-form {
+    background: var(--surface);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.contact-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+.contact-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* =================================
+   10. FOOTER
+================================= */
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =================================
+   11. ANIMATION
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: .7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media(max-width: 850px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        max-width: 420px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: var(--surface);
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+@media(max-width: 600px) {
+    section {
+        padding: 70px 0;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .projects-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .nav-actions {
+        gap: 6px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">PORT<span>FOLIO.</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Bosh sahifa</a></li>
+            <li><a href="#about">Men haqimda</a></li>
+            <li><a href="#skills">Ko'nikmalar</a></li>
+            <li><a href="#projects">Loyihalar</a></li>
+            <li><a href="#contact">Bog'lanish</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeBtn" aria-label="Rang rejimini almashtirish">☀️</button>
+            <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-content">
+
+        <div>
+            <div class="status">
+                <span class="status-dot"></span>
+                Portfolio sahifamga xush kelibsiz!
+            </div>
+
+            <h1>
+                Salom, men
+                <span class="gradient-text">Creative Developer</span>
+            </h1>
+
+            <p class="hero-description">
+                Men axborot texnologiyalari, kompyuter grafikasi,
+                zamonaviy web dizayn va dasturlashga qiziqaman.
+                Raqamli g'oyalarni kreativ loyihalarga aylantiraman.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">
+                    Loyihalarimni ko'rish →
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                    Men bilan bog'lanish
+                </a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar">👩🏻‍💻</div>
+            <h3>Sarvinoz</h3>
+            <p>IT & Computer Graphics Specialist</p>
+
+            <div class="profile-tags">
+                <span class="tag">Python</span>
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">Rhino 3D</span>
+                <span class="tag">UI/UX</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Men <span class="gradient-text">haqimda</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Bilim, ijodkorlik va texnologiyalar uyg'unligi.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-box">
+                <h3>👩‍💻 Shaxsiy ma'lumot</h3>
+                <p>
+                    Men axborot texnologiyalari va kompyuter
+                    grafikasi yo'nalishida tahsil olaman.
+                    Dasturlash, 3D modellashtirish, raqamli dizayn
+                    va sun'iy intellekt texnologiyalarini o'rganaman.
+                </p>
+                <br>
+                <p>
+                    Maqsadim — zamonaviy texnologiyalar yordamida
+                    foydali, innovatsion va estetik loyihalar yaratish.
+                </p>
+            </div>
+
+            <div class="about-box">
+                <h3>📊 Mening ko'rsatkichlarim</h3>
+
+                <div class="stats">
+                    <div class="stat">
+                        <h3>05+</h3>
+                        <p>Texnologiyalar</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>04+</h3>
+                        <p>Namunaviy loyihalar</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>O'rganishga intilish</p>
+                    </div>
+
+                    <div class="stat">
+                        <h3>∞</h3>
+                        <p>Yangi g'oyalar</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Mening <span class="gradient-text">ko'nikmalarim</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Men foydalanadigan texnologiyalar va yo'nalishlar.
+        </p>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>Web dasturlash</h3>
+                <p>HTML5, CSS3 va JavaScript yordamida zamonaviy web sahifalar yaratish.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Algoritmlar, dasturiy modellar va axborot qidiruv tizimlarini yaratish.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>Kompyuter grafikasi</h3>
+                <p>Raqamli grafika, vizual dizayn va grafik obyektlar bilan ishlash.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💎</div>
+                <h3>3D modellashtirish</h3>
+                <p>Rhino dasturida zargarlik buyumlari va uch o'lchamli modellar yaratish.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🤖</div>
+                <h3>Sun'iy intellekt</h3>
+                <p>Semantik qidiruv, embedding va intellektual tizimlarni o'rganish.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">✨</div>
+                <h3>UI/UX dizayn</h3>
+                <p>Foydalanuvchilar uchun qulay va chiroyli interfeyslar ishlab chiqish.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Mening <span class="gradient-text">loyihalarim</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Amaliy ishlarim va ijodiy loyihalarim.
+        </p>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-image">💍</div>
+                <div class="project-info">
+                    <h3>Zargarlik dizayni</h3>
+                    <p>3D modellashtirish orqali zargarlik buyumlari dizaynini yaratish.</p>
+                    <span class="tag">Rhino 3D</span>
+                    <span class="tag">3D Design</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🧬</div>
+                <div class="project-info">
+                    <h3>Fraktal naqshlar</h3>
+                    <p>Mandelbrot va Julia to'plamlari asosida naqshlar yaratish g'oyasi.</p>
+                    <span class="tag">Python</span>
+                    <span class="tag">Mathematics</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🔎</div>
+                <div class="project-info">
+                    <h3>Axborot qidiruv tizimi</h3>
+                    <p>TF-IDF, semantik qidiruv va hujjatlarni indekslash modeli.</p>
+                    <span class="tag">Python</span>
+                    <span class="tag">IR Systems</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image">🌐</div>
+                <div class="project-info">
+                    <h3>Portfolio web sayti</h3>
+                    <p>OKLCH ranglar palitrasi va Variable Fonts asosidagi web dizayn.</p>
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- VARIABLE FONT DEMO -->
+<section id="typography">
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Variable <span class="gradient-text">Fonts</span>
+        </h2>
+
+        <p class="section-subtitle">
+            O'zgaruvchan shrift qalinligini interaktiv boshqarish.
+        </p>
+
+        <div class="typography-box">
+            <h3>Inter Variable Font</h3>
+
+            <p class="variable-demo" id="fontDemo">
+                Creative Typography
+            </p>
+
+            <label for="fontWeight">
+                Shrift qalinligi:
+                <strong id="weightValue">500</strong>
+            </label>
+
+            <input
+                type="range"
+                id="fontWeight"
+                min="100"
+                max="900"
+                value="500"
+                step="100"
+            >
+
+            <p style="color:var(--muted);font-size:13px;margin-top:15px;">
+                Slider yordamida shrift qalinligini 100 dan 900 gacha o'zgartiring.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="container reveal">
+
+        <h2 class="section-title">
+            Men bilan <span class="gradient-text">bog'laning</span>
+        </h2>
+
+        <p class="section-subtitle">
+            Takliflar, hamkorlik va savollar uchun.
+        </p>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <h3>📩 Aloqa ma'lumotlari</h3>
+
+                <div class="contact-item">
+                    📧 Email: yourmail@example.com
+                </div>
+
+                <div class="contact-item">
+                    📍 Manzil: O'zbekiston
+                </div>
+
+                <div class="contact-item">
+                    💻 Yo'nalish: IT va kompyuter grafikasi
+                </div>
+
+                <div class="contact-item">
+                    🌐 Portfolio: My Personal Website
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Ismingiz"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email manzilingiz"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Xabaringizni yozing..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Xabarni tayyorlash →
+                </button>
+
+                <p id="formMessage" style="margin-top:12px;color:var(--secondary);"></p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>© 2026 Sarvinoz Portfolio. Barcha huquqlar himoyalangan.</p>
+        <p>Designed with OKLCH Colors & Variable Fonts ✨</p>
+    </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// 1. DARK / LIGHT MODE
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    themeBtn.textContent =
+        document.body.classList.contains("light") ? "🌙" : "☀️";
+});
+
+
+// 2. MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+// 3. VARIABLE FONT WEIGHT
+const fontWeight = document.getElementById("fontWeight");
+const fontDemo = document.getElementById("fontDemo");
+const weightValue = document.getElementById("weightValue");
+
+fontWeight.addEventListener("input", () => {
+    const value = fontWeight.value;
+
+    fontDemo.style.fontWeight = value;
+    weightValue.textContent = value;
+});
+
+
+// 4. SCROLL REVEAL ANIMATION
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+// 5. CONTACT FORM
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        document.getElementById("formMessage").textContent =
+            "Iltimos, barcha maydonlarni to'ldiring!";
+        return;
+    }
+
+    const subject = encodeURIComponent("Portfolio saytidan xabar");
+    const body = encodeURIComponent(
+        "Ism: " + name +
+        "\nEmail: " + email +
+        "\nXabar: " + message
+    );
+
+    document.getElementById("formMessage").textContent =
+        "Email dasturi ochilmoqda...";
+
+    window.location.href =
+        "mailto:yourmail@example.com?subject=" + subject + "&body=" + body;
+});
+
+</script>
+
+</body>
+</html>
